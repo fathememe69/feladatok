@@ -88,10 +88,10 @@ namespace Collections_array_dictionary
 
             foreach (KeyValuePair<int, int> visitorkvp in visitorCount)
             {
-                int kulcs = visitorkvp.Key;
+                int kulcs3 = visitorkvp.Key;
                 int ertek = visitorkvp.Value;
 
-                Console.WriteLine($"Helyazonositó: {kulcs}, Látogatók: {ertek}");
+                Console.WriteLine($"Helyazonositó: {kulcs3}, Látogatók: {ertek}");
             }
             Console.WriteLine("\n");
 
@@ -99,32 +99,31 @@ namespace Collections_array_dictionary
 
             Console.WriteLine("\n");
 
-            for (int i = 0; i < visitorCount.Count; i++)
-            {
+            
                 if (!visitorCount.ContainsKey(106))
                 {
                     Console.WriteLine("106-os kulcs nem létezik");
                    
                 }
+                else
+                {
+                    Console.WriteLine("létezik 106-os kulcs");
+                }
                 
-            }
+            
             
             Console.WriteLine("\n");
 
             visitorCount[106] = 500;
 
-            visitorCount[102] = 520;
+            visitorCount[102] += 100;
 
             visitorCount.Remove(103);
 
-            for (int i = 0; i < visitorCount.Count; i++)
-            {
-                Console.WriteLine(visitorCount);
-            }
 
             Console.WriteLine("\n");
 
-            int counter2 = visitorCount.Count();
+           
             int sum2 = 0;
 
             foreach (KeyValuePair<int, int> visitorkvp in visitorCount)
@@ -133,7 +132,19 @@ namespace Collections_array_dictionary
             }
             Console.WriteLine($"Összes: {sum2}");
 
-            Console.WriteLine("\n");
+            int legtobbLatogato = visitorCount[101];
+            int kulcs = 101;
+            foreach (KeyValuePair<int, int> visitorkvp in visitorCount)
+            {
+                if (visitorkvp.Value > legtobbLatogato)
+                {
+                    legtobbLatogato = visitorkvp.Value;
+                    kulcs = visitorkvp.Key;
+                }
+            }
+            Console.WriteLine($" Legnagyobb látogatószámú hely kulcsa {kulcs},  Legnagyobb látogatószámú hely: {legtobbLatogato} ");
+
+                Console.WriteLine("\n");
 
             Dictionary<int, double> ticketPrices = new Dictionary<int, double>()
             {
@@ -145,7 +156,7 @@ namespace Collections_array_dictionary
 
             foreach (KeyValuePair<int, double> ticketkvp in ticketPrices)
             {
-                int kulcs = ticketkvp.Key;
+                int kulcs2 = ticketkvp.Key;
                 double ertek = ticketkvp.Value;
 
                 Console.WriteLine($"Jegyazonosító: {kulcs}, Ár: {ertek}");
