@@ -74,13 +74,87 @@ namespace Collections_array_dictionary
             Console.WriteLine($"{legnehezebb.Name}, {legnehezebb.Weight}");
 
             List <Dinosaur> dinosaurs = new List <Dinosaur>();
+
+            Console.WriteLine("\n");
+
+            Dictionary<int, int> visitorCount = new Dictionary<int, int>()
+            {
+                [101] = 350,
+                [102] = 420,
+                [103] = 280,
+                [104] = 510,
+                [105] = 650,
+            };
+
+            foreach (KeyValuePair<int, int> visitorkvp in visitorCount)
+            {
+                int kulcs = visitorkvp.Key;
+                int ertek = visitorkvp.Value;
+
+                Console.WriteLine($"Helyazonositó: {kulcs}, Látogatók: {ertek}");
+            }
+            Console.WriteLine("\n");
+
+            Console.WriteLine(visitorCount[103]);
+
+            Console.WriteLine("\n");
+
+            for (int i = 0; i < visitorCount.Count; i++)
+            {
+                if (!visitorCount.ContainsKey(106))
+                {
+                    Console.WriteLine("106-os kulcs nem létezik");
+                   
+                }
+                
+            }
             
+            Console.WriteLine("\n");
+
+            visitorCount[106] = 500;
+
+            visitorCount[102] = 520;
+
+            visitorCount.Remove(103);
+
+            for (int i = 0; i < visitorCount.Count; i++)
+            {
+                Console.WriteLine(visitorCount);
+            }
+
+            Console.WriteLine("\n");
+
+            int counter2 = visitorCount.Count();
+            int sum2 = 0;
+
+            foreach (KeyValuePair<int, int> visitorkvp in visitorCount)
+            {
+                sum2 += visitorkvp.Value;
+            }
+            Console.WriteLine($"Összes: {sum2}");
+
+            Console.WriteLine("\n");
+
+            Dictionary<int, double> ticketPrices = new Dictionary<int, double>()
+            {
+                [1] = 25.0,
+                [2] = 15.0,
+                [3] = 18.5,
+                [4] = 65.0
+            };
+
+            foreach (KeyValuePair<int, double> ticketkvp in ticketPrices)
+            {
+                int kulcs = ticketkvp.Key;
+                double ertek = ticketkvp.Value;
+
+                Console.WriteLine($"Jegyazonosító: {kulcs}, Ár: {ertek}");
+            }
+            Console.WriteLine("\n");
 
 
-
-
-
-
+            Console.WriteLine(ticketPrices.Values.Max());
+     
 
 
 
