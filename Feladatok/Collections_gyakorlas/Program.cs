@@ -124,17 +124,72 @@
              * Írd ki a gyümölcsök átlag súlyát
              */
 
+            int gyumolcsokSzama = gyumolcsok.Count;
+            double osszSuly = 0;
+            foreach (Gyumolcs gy in gyumolcsok)
+            {
+                osszSuly += gy.Suly;
+            }
+            double atlagSuly = osszSuly / gyumolcsokSzama;
+            Console.WriteLine($"A gyumolcsok átlag súlya: {Math.Round(atlagSuly, 2)}");
+
+
+
+
             /*
              * Írd ki a gyümölcsök átlag árát
              */
+
+            Console.WriteLine("\n");
+
+            
+            int osszAr = 0;
+            foreach (Gyumolcs gy in gyumolcsok)
+            {
+                osszAr += gy.Ar;
+            }
+            int atlagAr = osszAr / gyumolcsokSzama;
+            Console.WriteLine($"A gyumolcsok átlag ára: {atlagAr} Ft");
 
             /*
              * Írd ki a piros gyümölcsök átlag árát
              */
 
+            Console.WriteLine("\n");
+
+            
+            int osszPirosAr = 0;
+            foreach (Gyumolcs pirosgyumi in gyumolcsok)
+            {
+                if (pirosgyumi.Szin == "piros")
+                {
+                    osszPirosAr += pirosgyumi.Ar;
+                    
+                }
+               
+            }
+            
+            
+
+
+
+
             /*
              * Írd ki azon gyümölcsök átlag súlyát, amik 1.0 súly alatt vannak
              */
+
+            Console.WriteLine("\n");
+
+            foreach (Gyumolcs gy in gyumolcsok)
+            {
+                if (gy.Suly < 1.0)
+                {
+                    osszSuly += gy.Suly;
+                }
+                
+            }
+            
+            Console.WriteLine($"A gyumolcsok átlag súlya: {Math.Round(atlagSuly, 2)}");
 
             #endregion
 
