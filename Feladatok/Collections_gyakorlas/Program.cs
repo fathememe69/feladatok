@@ -202,12 +202,31 @@
              * Írd ki, mi van a 4-es indexű helyen a listában
              */
 
+            Console.WriteLine("\n");
+
+            Gyumolcs kiwi = new Gyumolcs("kiwi", 0.3, "zöld", 56);
+            bool kiwiBenneVane = gyumolcsok.Contains(kiwi);
+            Console.WriteLine($"Benne van-e a kiwi: {kiwiBenneVane}");
+
+
+            gyumolcsok.Insert(gyumolcsok.Count - 2, kiwi);
+            Console.WriteLine($"Negyedik index gyümölcs neve: {gyumolcsok[4].Nev}");
+
             /*
              * Hozz létre egy új gyümölcsöt
              * Nézd meg, hogy benne van-e a gyümölcs listában - még nem szabad benne lennie
              * Helyezd be a listában az utolsó helyre
              * Írd ki, mi van a 0 indexű helyen a listában
              */
+
+            Console.WriteLine("\n");
+
+            Gyumolcs eper2 = new Gyumolcs("eper2", 0.4, "piros", 67);
+            bool eperBenneVane2 = gyumolcsok.Contains(eper2);
+            Console.WriteLine($"Benne van-e a eper2: {eperBenneVane2}");
+
+            gyumolcsok.Insert(gyumolcsok.Count - 1, eper2);
+            Console.WriteLine($"Nulladik index gyümölcs neve: {gyumolcsok[0].Nev}");
 
             /*
              * Hozz létre 2 új gyümölcsöt, hozz létre egy új listát és helyezd bele a 2  gyümölcsöt.
@@ -217,6 +236,19 @@
              * 
              * Helyezd az új listát a régi listába megint, de most úgy, hogy a 2-es indexről kezdődve illeszd be
              */
+
+            Gyumolcs alma2 = new Gyumolcs("alma2", 0.1, "piros", 67);
+            Gyumolcs banan2 = new Gyumolcs("banan2", 0.6, "zöld", 23);
+
+            List<Gyumolcs> gyumolcsok2 = new List<Gyumolcs>() { alma2, banan2};
+
+            Console.WriteLine(gyumolcsok.Contains(alma));
+            Console.WriteLine(gyumolcsok2.Contains(alma));
+
+            
+
+            
+
 
             #endregion
 
