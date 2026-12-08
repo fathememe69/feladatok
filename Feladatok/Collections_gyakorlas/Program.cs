@@ -45,16 +45,70 @@
                 Keresd meg a legkonnyebb gyumolcsot és írd ki a nevét és súlyát
              */
 
+            Console.WriteLine("\n");
+
+            foreach (Gyumolcs gyumolcs in gyumolcsok)
+            {
+                Console.WriteLine(gyumolcs.Suly);
+            }
+
+            Gyumolcs legkonnyebbGyumolcs = gyumolcsok[0];
+
+            foreach (Gyumolcs gy in gyumolcsok)
+            {
+                if (gy.Suly < legkonnyebbGyumolcs.Suly)
+                {
+                    legkonnyebbGyumolcs = gy;
+                }
+            }
+
+            Console.WriteLine("\n");
+
+            Console.WriteLine($"Legkönnyebb gyümölcs: {legkonnyebbGyumolcs.Nev}, {legkonnyebbGyumolcs.Suly}");
+
+
             /*
                 Írd ki minden gyümölcs nevét és árát a gyumolcsok listából 
                 Keresd meg a legolcsóbb gyumolcsot és írd ki a nevét és az árát
              */
+
+            Console.WriteLine("\n");
+
+            foreach (Gyumolcs gyumolcs in gyumolcsok)
+            {
+                Console.WriteLine(gyumolcs.Nev, gyumolcs.Ar);
+            }
+
+            Gyumolcs legolcsobb = gyumolcsok[0];
+
+            foreach (Gyumolcs gy in gyumolcsok)
+            {
+                if (gy.Ar < legolcsobb.Suly)
+                {
+                    legolcsobb = gy;
+                }
+            }
+
+            Console.WriteLine("\n");
+
+            Console.WriteLine($"legolcsobb gyümölcs: {legolcsobb.Nev}, {legolcsobb.Ar}");
+
 
             /*
                 Írd ki minden gyümölcs nevét és árát a gyumolcsok listából
                 Keresd meg a legdrágább gyumolcsot és írd ki a nevét és az árát
                 Ha több gyümölcs is van, ami legdrágább, akkor írd ki mindegyik nevét + árát
              */
+
+            Console.WriteLine("\n");
+
+            foreach (Gyumolcs gyumolcs in gyumolcsok)
+            {
+                Console.WriteLine(gyumolcs.Nev, gyumolcs.Ar);
+            }
+
+
+
 
             /*
                 Írd ki minden gyümölcs nevét és súlyát a gyumolcsok listából
